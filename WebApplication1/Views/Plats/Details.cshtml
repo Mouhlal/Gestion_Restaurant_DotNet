@@ -1,0 +1,19 @@
+@model WebApplication1.Models.Plat
+@{
+    ViewData["Title"] = "Détails du plat";
+}
+
+<h2>Détails</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Nom</dt>
+    <dd class="col-sm-10">@Model.Nom</dd>
+
+    <dt class="col-sm-2">Prix</dt>
+    <dd class="col-sm-10">@Model.Prix.ToString("C")</dd>
+
+    <dt class="col-sm-2">Catégorie</dt>
+    <dd class="col-sm-10">@Model.Categorie</dd>
+</dl>
+
+<a class="btn btn-secondary" href="/Plats">Retour</a>

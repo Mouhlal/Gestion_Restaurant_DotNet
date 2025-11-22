@@ -1,0 +1,30 @@
+@model WebApplication1.Models.Plat
+@{
+    ViewData["Title"] = "Ajouter un plat";
+}
+
+<h2>Ajouter un plat</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Prix" class="form-label"></label>
+        <input asp-for="Prix" class="form-control" />
+        <span asp-validation-for="Prix" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Categorie" class="form-label"></label>
+        <input asp-for="Categorie" class="form-control" />
+        <span asp-validation-for="Categorie" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-secondary" href="/Plats">Annuler</a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

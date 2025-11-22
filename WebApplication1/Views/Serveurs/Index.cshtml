@@ -1,0 +1,35 @@
+@model IEnumerable<WebApplication1.Models.Serveur>
+@{
+    ViewData["Title"] = "Serveurs";
+}
+
+<h2>Serveurs</h2>
+<p>
+    <a class="btn btn-success" href="/Serveurs/Create">Ajouter un serveur</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nom</td>
+            <td>@item.Email</td>
+            <td>@item.Telephone</td>
+            <td>
+                <a class="btn btn-sm btn-primary" href="/Serveurs/Edit/@item.Id">Edit</a>
+                <a class="btn btn-sm btn-info" href="/Serveurs/Details/@item.Id">Details</a>
+                <a class="btn btn-sm btn-danger" href="/Serveurs/Delete/@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

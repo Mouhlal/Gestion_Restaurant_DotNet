@@ -1,0 +1,35 @@
+@model IEnumerable<WebApplication1.Models.Plat>
+@{
+    ViewData["Title"] = "Plats";
+}
+
+<h2>Plats</h2>
+<p>
+    <a class="btn btn-success" href="/Plats/Create">Ajouter un plat</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Catégorie</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nom</td>
+            <td>@item.Prix.ToString("C")</td>
+            <td>@item.Categorie</td>
+            <td>
+                <a class="btn btn-sm btn-primary" href="/Plats/Edit/@item.Id">Edit</a>
+                <a class="btn btn-sm btn-info" href="/Plats/Details/@item.Id">Details</a>
+                <a class="btn btn-sm btn-danger" href="/Plats/Delete/@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
